@@ -1,16 +1,33 @@
-# weather_app
 
-A new Flutter project.
+# Weather App ⛅
 
-## Getting Started
+A Flutter weather app that lets you search for a city and view its current weather conditions, built with Cubit for state management.
 
-This project is a starting point for a Flutter application.
+## Features 🚀
+- 🔍 Search for any city
+- 🌡️ View the current weather conditions of the city
+- 🌐 Live data fetched from a weather REST API using Dio
+- 🧱 Clean structure: cubits, models, services and views
 
-A few resources to get you started if this is your first Flutter project:
+## Screenshots 📸
+<img src="screenshots/homepage.png" width="250"> <img src="screenshots/searchpage.png" width="250"> <img src="screenshots/weather.png" width="250">
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+## Built With 🛠️
+- Flutter & Dart
+- flutter_bloc (Cubit state management)
+- Dio (HTTP requests)
+- cupertino_icons
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Getting Started 💻
+```
+git clone https://github.com/nada-elasasy/weather_app
+cd weather_app
+flutter pub get
+flutter run
+```
+Note: add your own weather API key in the service file before running.
+
+## Author ✍️
+Nada Mohamed El-Asasy
+- GitHub: [nada-elasasy](https://github.com/nada-elasasy)
+- LinkedIn: [Nada Mohamed](https://www.linkedin.com/in/nada-mohammed-174917388)
