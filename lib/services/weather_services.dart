@@ -3,8 +3,8 @@ import 'package:weather_app/models/weather_model.dart';
 
 class WeatherServices {
   final Dio dio;
-  final String baseUrl = 'http://api.weatherapi.com/v1';
-  final String apiKey = '8fa6f728dcaf4bd5b72175658262710';
+  final String baseUrl = 'https://api.weatherapi.com/v1';
+  final String apiKey = const String.fromEnvironment('WEATHER_API_KEY');
   WeatherServices(this.dio);
 
   Future<WeatherModel> getCurrentWeather({required String cityName}) async {
