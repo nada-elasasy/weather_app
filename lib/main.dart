@@ -3,8 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/cubits/get_weather_cubit/get_weather_cubit.dart';
 import 'package:weather_app/views/home_view.dart';
 import 'package:weather_app/cubits/get_weather_cubit/get_weather_states.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:weather_app/l10n/app_localizations.dart';
+import 'package:weather_app/data/weather_cache.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  await Hive.openBox('weather_cache');
+  await Hive.openBox('favorites');
+
   runApp(const WeatherApp());
 }
 
@@ -14,11 +22,16 @@ class WeatherApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => GetWeatherCubit(),
+      create: (context) => GetWeatherCubit(
+        WeatherCache(Hive.box('weather_cache')),
+      ),
       child: Builder(
         builder: (context) => BlocBuilder<GetWeatherCubit, WeatherState>(
           builder: (context, state) {
             return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               theme: ThemeData(
                 primarySwatch: getthemeColor(
                   BlocProvider.of<GetWeatherCubit>(context)

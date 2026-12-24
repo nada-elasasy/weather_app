@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "appTitle": "Weather",
+  "retry": "Retry",
+  "searchHint": "Search for a city",
+  "hourly": "Today by hour",
+  "nextDays": "Next days",
+  "offlineNotice": "Offline. Last updated {time}",
+  "@offlineNotice": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  }
+}

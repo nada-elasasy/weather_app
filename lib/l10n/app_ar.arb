@@ -1,0 +1,9 @@
+{
+  "@@locale": "ar",
+  "appTitle": "الطقس",
+  "retry": "إعادة المحاولة",
+  "searchHint": "ابحث عن مدينة",
+  "hourly": "اليوم بالساعة",
+  "nextDays": "الأيام القادمة",
+  "offlineNotice": "بدون إنترنت. آخر تحديث {time}"
+}
