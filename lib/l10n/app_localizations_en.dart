@@ -27,4 +27,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String offlineNotice(String time) {
     return 'Offline. Last updated $time';
   }
+
+  @override
+  String get adviceTitle => 'Today\'s advice';
+
+  @override
+  String get adviceNone => 'Nice weather today. Enjoy your day!';
+
+  @override
+  String get adviceUmbrella => 'Take an umbrella';
+
+  @override
+  String get adviceSunscreen => 'Wear sunscreen and avoid the midday sun';
+
+  @override
+  String get adviceHot => 'Drink water and go out in the evening';
+
+  @override
+  String get adviceDust => 'Keep windows closed and limit time outside';
+
+  @override
+  String get adviceJacket => 'Take a jacket';
+
+  @override
+  String get searchTitle => 'Search a city';
+
+  @override
+  String get searchLabel => 'Search';
+
+  @override
+  String get enterCity => 'Enter a city name';
+
+  @override
+  String maxTemp(String temp) {
+    return 'Max: $temp°';
+  }
+
+  @override
+  String minTemp(String temp) {
+    return 'Min: $temp°';
+  }
+
+  @override
+  String updatedAt(String time) {
+    return 'Updated at $time';
+  }
+
+  @override
+  String get noWeatherLine1 => 'There is no weather 😔 start';
+
+  @override
+  String get noWeatherLine2 => 'searching now 🔍';
 }

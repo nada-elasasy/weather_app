@@ -5,5 +5,20 @@
   "searchHint": "ابحث عن مدينة",
   "hourly": "اليوم بالساعة",
   "nextDays": "الأيام القادمة",
-  "offlineNotice": "بدون إنترنت. آخر تحديث {time}"
+  "offlineNotice": "بدون إنترنت. آخر تحديث {time}",
+  "adviceTitle": "نصيحة اليوم",
+  "adviceNone": "الجو حلو النهارده. استمتعي بيومك!",
+  "adviceUmbrella": "خدي شمسية",
+  "adviceSunscreen": "حطي واقي شمس وتجنبي الشمس وقت الضهر",
+  "adviceHot": "اشربي مية كتير واخرجي بالليل",
+  "adviceDust": "اقفلي الشبابيك وقللي الوقت بره",
+  "adviceJacket": "خدي جاكت",
+  "searchTitle": "ابحث عن مدينة",
+  "searchLabel": "بحث",
+  "enterCity": "اكتب اسم المدينة",
+  "maxTemp": "الكبرى: {temp}°",
+  "minTemp": "الصغرى: {temp}°",
+  "updatedAt": "آخر تحديث {time}",
+  "noWeatherLine1": "مفيش طقس لسه 😔 ابدأ",
+  "noWeatherLine2": "بالبحث دلوقتي 🔍"
 }

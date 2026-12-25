@@ -23,9 +23,7 @@ class WeatherServices {
       );
       return Map<String, dynamic>.from(response.data);
     } on DioException catch (e) {
-      final String errorMessage = e.response?.data?['error']?['message'] ??
-          'Check your internet connection and try again';
-      throw Exception(errorMessage);
+      throw Exception(_readError(e));
     } catch (e) {
       throw Exception('An unexpected error occurred');
     }
@@ -43,5 +41,14 @@ class WeatherServices {
       queryParameters: {'key': apiKey, 'q': query},
     );
     return (response.data as List).map((e) => e['name'] as String).toList();
+  }
+
+  String _readError(DioException e) {
+    final data = e.response?.data;
+    if (data is Map && data['error'] is Map) {
+      final message = data['error']['message'];
+      if (message is String) return message;
+    }
+    return 'Check your internet connection and try again';
   }
 }

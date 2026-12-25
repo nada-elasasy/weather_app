@@ -16,6 +16,8 @@ class DayModel {
   final DateTime date;
   final double maxTemp;
   final double minTemp;
+  final double chanceOfRain;
+  final double uv;
   final String condition;
   final String icon;
   final List<HourModel> hours;
@@ -24,18 +26,23 @@ class DayModel {
     required this.date,
     required this.maxTemp,
     required this.minTemp,
+    required this.chanceOfRain,
+    required this.uv,
     required this.condition,
     required this.icon,
     required this.hours,
   });
 
   factory DayModel.fromJson(Map<String, dynamic> json) {
+    final day = json['day'];
     return DayModel(
       date: DateTime.parse(json['date']),
-      maxTemp: (json['day']['maxtemp_c'] as num).toDouble(),
-      minTemp: (json['day']['mintemp_c'] as num).toDouble(),
-      condition: json['day']['condition']['text'],
-      icon: 'https:${json['day']['condition']['icon']}',
+      maxTemp: (day['maxtemp_c'] as num).toDouble(),
+      minTemp: (day['mintemp_c'] as num).toDouble(),
+      chanceOfRain: (day['daily_chance_of_rain'] as num?)?.toDouble() ?? 0,
+      uv: (day['uv'] as num?)?.toDouble() ?? 0,
+      condition: day['condition']['text'],
+      icon: 'https:${day['condition']['icon']}',
       hours: (json['hour'] as List).map((e) => HourModel.fromJson(e)).toList(),
     );
   }

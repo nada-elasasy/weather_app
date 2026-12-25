@@ -1,30 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:weather_app/l10n/app_localizations.dart';
 
 class NoWeatherBody extends StatelessWidget {
-  const NoWeatherBody({
-    Key? key,
-  }) : super(key: key);
+  const NoWeatherBody({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
+    final t = AppLocalizations.of(context)!;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              'there is no weather 😔 start',
-              style: TextStyle(
-                fontSize: 30,
-              ),
-            ),
-            Text(
-              'searching now 🔍',
-              style: TextStyle(
-                fontSize: 30,
-              ),
-            )
+            Text(t.noWeatherLine1, style: const TextStyle(fontSize: 30)),
+            Text(t.noWeatherLine2, style: const TextStyle(fontSize: 30)),
           ],
         ),
       ),

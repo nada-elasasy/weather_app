@@ -133,6 +133,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline. Last updated {time}'**
   String offlineNotice(String time);
+
+  /// No description provided for @adviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s advice'**
+  String get adviceTitle;
+
+  /// No description provided for @adviceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice weather today. Enjoy your day!'**
+  String get adviceNone;
+
+  /// No description provided for @adviceUmbrella.
+  ///
+  /// In en, this message translates to:
+  /// **'Take an umbrella'**
+  String get adviceUmbrella;
+
+  /// No description provided for @adviceSunscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear sunscreen and avoid the midday sun'**
+  String get adviceSunscreen;
+
+  /// No description provided for @adviceHot.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water and go out in the evening'**
+  String get adviceHot;
+
+  /// No description provided for @adviceDust.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep windows closed and limit time outside'**
+  String get adviceDust;
+
+  /// No description provided for @adviceJacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a jacket'**
+  String get adviceJacket;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a city'**
+  String get searchTitle;
+
+  /// No description provided for @searchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchLabel;
+
+  /// No description provided for @enterCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a city name'**
+  String get enterCity;
+
+  /// No description provided for @maxTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Max: {temp}°'**
+  String maxTemp(String temp);
+
+  /// No description provided for @minTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Min: {temp}°'**
+  String minTemp(String temp);
+
+  /// No description provided for @updatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated at {time}'**
+  String updatedAt(String time);
+
+  /// No description provided for @noWeatherLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no weather 😔 start'**
+  String get noWeatherLine1;
+
+  /// No description provided for @noWeatherLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'searching now 🔍'**
+  String get noWeatherLine2;
 }
 
 class _AppLocalizationsDelegate

@@ -10,5 +10,35 @@
     "placeholders": {
       "time": { "type": "String" }
     }
-  }
+  },
+  "adviceTitle": "Today's advice",
+  "adviceNone": "Nice weather today. Enjoy your day!",
+  "adviceUmbrella": "Take an umbrella",
+  "adviceSunscreen": "Wear sunscreen and avoid the midday sun",
+  "adviceHot": "Drink water and go out in the evening",
+  "adviceDust": "Keep windows closed and limit time outside",
+  "adviceJacket": "Take a jacket",
+  "searchTitle": "Search a city",
+  "searchLabel": "Search",
+  "enterCity": "Enter a city name",
+  "maxTemp": "Max: {temp}°",
+  "@maxTemp": {
+    "placeholders": {
+      "temp": { "type": "String" }
+    }
+  },
+  "minTemp": "Min: {temp}°",
+  "@minTemp": {
+    "placeholders": {
+      "temp": { "type": "String" }
+    }
+  },
+  "updatedAt": "Updated at {time}",
+  "@updatedAt": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "noWeatherLine1": "There is no weather 😔 start",
+  "noWeatherLine2": "searching now 🔍"
 }

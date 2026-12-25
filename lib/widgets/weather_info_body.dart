@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:weather_app/l10n/app_localizations.dart';
 import 'package:weather_app/main.dart';
 import 'package:weather_app/models/weather_model.dart';
+import 'package:weather_app/widgets/advice_card.dart';
 import 'package:weather_app/widgets/daily_list.dart';
 import 'package:weather_app/widgets/hourly_chart.dart';
 
@@ -60,7 +61,7 @@ class WeatherInfoBody extends StatelessWidget {
                     const TextStyle(fontWeight: FontWeight.bold, fontSize: 32),
               ),
               Text(
-                'updated at ${DateFormat('HH:mm').format(weather.date)}',
+                t.updatedAt(DateFormat('HH:mm').format(weather.date)),
                 style: const TextStyle(fontSize: 20),
               ),
               const SizedBox(height: 24),
@@ -68,7 +69,12 @@ class WeatherInfoBody extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   if (weather.imageUrl != null)
-                    Image.network(weather.imageUrl!, width: 64),
+                    Image.network(
+                      weather.imageUrl!,
+                      width: 64,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const Icon(Icons.cloud, size: 48),
+                    ),
                   Text(
                     '${weather.temp.round()}°',
                     style: const TextStyle(
@@ -76,9 +82,9 @@ class WeatherInfoBody extends StatelessWidget {
                   ),
                   Column(
                     children: [
-                      Text('Maxtemp: ${weather.maxTemp.round()}',
+                      Text(t.maxTemp(weather.maxTemp.round().toString()),
                           style: const TextStyle(fontSize: 16)),
-                      Text('Mintemp: ${weather.minTemp.round()}',
+                      Text(t.minTemp(weather.minTemp.round().toString()),
                           style: const TextStyle(fontSize: 16)),
                     ],
                   ),
@@ -90,7 +96,9 @@ class WeatherInfoBody extends StatelessWidget {
                 style:
                     const TextStyle(fontWeight: FontWeight.bold, fontSize: 28),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
+              AdviceCard(day: weather.days.first),
+              const SizedBox(height: 8),
               Card(
                 color: cardColor,
                 child: Padding(
