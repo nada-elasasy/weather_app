@@ -3,13 +3,17 @@
 # Weather App
 
 **A Flutter weather app that turns the forecast into advice you can act on.**
-Hourly chart, 7-day outlook, offline mode, and English and Arabic with right-to-left layout.
+Hourly chart, daily forecast, offline mode, and English and Arabic with right-to-left layout.
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 ![BLoC](https://img.shields.io/badge/BLoC-FF6A2A?style=for-the-badge&labelColor=111111)
 ![Hive](https://img.shields.io/badge/Hive-FFCA28?style=for-the-badge&logoColor=111111)
+
 [![CI](https://github.com/nada-elasasy/weather_app/actions/workflows/ci.yml/badge.svg)](https://github.com/nada-elasasy/weather_app/actions/workflows/ci.yml)
+[![Release APK](https://github.com/nada-elasasy/weather_app/actions/workflows/release.yml/badge.svg)](https://github.com/nada-elasasy/weather_app/actions/workflows/release.yml)
+
+### 📥 [Download the latest APK](https://github.com/nada-elasasy/weather_app/releases/latest)
 
 <br />
 
@@ -23,24 +27,92 @@ Hourly chart, 7-day outlook, offline mode, and English and Arabic with right-to-
 ## Table of contents
 
 - [Features](#features)
-- [Screenshots](#screenshots)
 - [Smart daily advice](#smart-daily-advice)
 - [How it works](#how-it-works)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [Getting started](#getting-started)
 - [Testing](#testing)
-- [Design decisions](#design-decisions)
-- [Roadmap](#roadmap)
 - [Author](#author)
 
 ## Features
 
 | | Feature | Details |
 | --- | --- | --- |
+| 🔍 | **City search** | Look up the weather for any city. |
 | 🌡️ | **Current weather** | Live temperature, condition, today's high and low. |
 | 📈 | **Hourly chart** | Today's temperature hour by hour, drawn with `fl_chart`. |
-| 📅 | **Daily forecast** | Upcoming days with icons and highs and lows. The number of days depends on your WeatherAPI plan. |
-| 💡 | **Smart daily advice** | Rules on the forecast produce advice like taking an umbrella or wearing sunscreen. |
-| 📴 | **Offline mode** | The last result for each city is saved, and shown with its update time when there is no internet. |
-| 🌍 | **Arabic and English** | Full translation, right-to-left layout, and weather descriptions in the
+| 📅 | **Daily forecast** | Upcoming days with icons, highs and lows. The number of days depends on your WeatherAPI plan. |
+| 💡 | **Smart daily advice** | Rules applied to the forecast produce practical tips. |
+| 📴 | **Offline mode** | The last result for each city is saved and shown with its update time. |
+| 🌍 | **Arabic and English** | Full translation with right-to-left layout. |
+
+## Smart daily advice
+
+The app reads the forecast and suggests what to do, such as taking an umbrella or wearing sunscreen.
+
+## How it works
+
+1. The app requests the forecast for a city from WeatherAPI.
+2. A successful result is saved locally with Hive.
+3. Without internet, the last saved result is shown with its update time.
+
+## Tech stack
+
+| Purpose | Tool |
+| --- | --- |
+| Framework | Flutter and Dart |
+| State management | flutter_bloc (Cubit) |
+| Networking | Dio |
+| Local storage | Hive |
+| Charts | fl_chart |
+| Localization | flutter_localizations, intl |
+| Testing | flutter_test, bloc_test, mocktail |
+| CI/CD | GitHub Actions |
+
+## Project structure
+
+```
+lib/
+├── cubits/     # State management
+├── data/       # Data layer
+├── l10n/       # Translations
+├── logic/      # App logic
+├── models/     # Data models
+├── services/   # API services
+├── views/      # Screens
+├── widgets/    # Reusable widgets
+└── main.dart
+```
+
+## Getting started
+
+1. Get a free API key from [weatherapi.com](https://www.weatherapi.com).
+2. Create a file named `env.json` in the project root:
+
+```json
+{ "WEATHER_API_KEY": "your_key_here" }
+```
+
+3. Install and run with Flutter 3.47.9:
+
+```bash
+git clone https://github.com/nada-elasasy/weather_app
+cd weather_app
+flutter pub get
+flutter gen-l10n
+flutter run --dart-define-from-file=env.json
+```
+
+## Testing
+
+```bash
+flutter test
+```
+
+## Author
+
+**Nada Mohamed El-Asasy**
+
+- GitHub: [nada-elasasy](https://github.com/nada-elasasy)
+- LinkedIn: [Nada Mohamed](https://www.linkedin.com/in/nada-mohammed-174917388)
