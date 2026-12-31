@@ -80,6 +80,9 @@ MaterialColor getthemeColor(int? code) {
     1066 || 1114 || 1117 || 1237 || 1261 || 1264 => Colors.cyan,
     >= 1210 && <= 1225 => Colors.cyan,
     >= 1255 && <= 1258 => Colors.cyan,
+    1012 || 1015 || 1018 || 1045 || 1048 => Colors.amber,
+    1021 || 1024 || 1027 => Colors.deepOrange,
+    1033 || 1036 || 1039 || 1042 => Colors.brown,
     _ => Colors.blue,
   };
 }

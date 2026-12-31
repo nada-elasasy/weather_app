@@ -36,10 +36,11 @@ Hourly chart, daily forecast, offline mode, and English and Arabic with right-to
 - [Author](#author)
 
 ## Features
-
 | | Feature | Details |
 | --- | --- | --- |
-| 🔍 | **City search** | Look up the weather for any city. |
+| 🔍 | **City search** | Suggestions with country names as you type. |
+| 🕘 | **Last city** | Opens on the city you searched last. |
+| 🔄 | **Pull to refresh** | Swipe down to update the forecast. |
 | 🌡️ | **Current weather** | Live temperature, condition, today's high and low. |
 | 📈 | **Hourly chart** | Today's temperature hour by hour, drawn with `fl_chart`. |
 | 📅 | **Daily forecast** | Upcoming days with icons, highs and lows. The number of days depends on your WeatherAPI plan. |
