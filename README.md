@@ -13,7 +13,11 @@ Hourly chart, daily forecast, offline mode, and English and Arabic with right-to
 [![CI](https://github.com/nada-elasasy/weather_app/actions/workflows/ci.yml/badge.svg)](https://github.com/nada-elasasy/weather_app/actions/workflows/ci.yml)
 [![Release APK](https://github.com/nada-elasasy/weather_app/actions/workflows/release.yml/badge.svg)](https://github.com/nada-elasasy/weather_app/actions/workflows/release.yml)
 
-### 📥 [Download the latest APK](https://github.com/nada-elasasy/weather_app/releases/latest)
+
+<a href="https://github.com/nada-elasasy/weather_app/releases/latest">
+  <img src="https://img.shields.io/badge/Download-Latest_Release-2EA44F?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest release" />
+</a>
+
 
 <br />
 
