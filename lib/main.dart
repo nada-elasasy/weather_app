@@ -11,7 +11,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox('weather_cache');
-  await Hive.openBox('favorites');
+  await Hive.openBox('settings');
 
   runApp(const WeatherApp());
 }
@@ -22,9 +22,19 @@ class WeatherApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => GetWeatherCubit(
-        WeatherCache(Hive.box('weather_cache')),
-      ),
+      create: (context) {
+        final cubit = GetWeatherCubit(WeatherCache(Hive.box('weather_cache')));
+        // Open on the last city the user picked.
+        final city = Hive.box('settings').get('lastCity') as String?;
+        if (city != null) {
+          final code =
+              WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+          cubit.getWeather(cityName: city, lang: code == 'ar' ? 'ar' : 'en');
+        }
+        return cubit;
+      },
+      // Create the cubit right away, not on first read.
+      lazy: false,
       child: Builder(
         builder: (context) => BlocBuilder<GetWeatherCubit, WeatherState>(
           builder: (context, state) {
@@ -36,13 +46,13 @@ class WeatherApp extends StatelessWidget {
                 primarySwatch: getthemeColor(
                   BlocProvider.of<GetWeatherCubit>(context)
                       .weatherModel
-                      ?.weatherCondition,
+                      ?.conditionCode,
                 ),
                 appBarTheme: AppBarTheme(
                   backgroundColor: getthemeColor(
                     BlocProvider.of<GetWeatherCubit>(context)
                         .weatherModel
-                        ?.weatherCondition,
+                        ?.conditionCode,
                   ),
                   elevation: 4,
                   shadowColor: Colors.black,
@@ -57,38 +67,19 @@ class WeatherApp extends StatelessWidget {
   }
 }
 
-MaterialColor getthemeColor(String? condition) {
-  final c = condition?.toLowerCase();
-  if (c == null) {
-    return Colors.blue;
-  }
-  if (c == 'sunny' || c == 'clear') {
-    return Colors.orange;
-  } else if (c == 'partly cloudy') {
-    return Colors.lightBlue;
-  } else if (c == 'cloudy' || c == 'overcast') {
-    return Colors.grey;
-  } else if (c.contains('thunder')) {
-    return Colors.deepPurple;
-  } else if (c.contains('freezing')) {
-    return Colors.indigo;
-  } else if (c.contains('sleet')) {
-    return Colors.teal;
-  } else if (c.contains('snow') ||
-      c.contains('blizzard') ||
-      c.contains('ice pellets')) {
-    return Colors.cyan;
-  } else if (c.contains('rain') || c.contains('drizzle')) {
-    return Colors.blue;
-  } else if (c.contains('sandstorm') || c.contains('dust storm')) {
-    return Colors.deepOrange;
-  } else if (c.contains('dust') || c.contains('haze')) {
-    return Colors.amber;
-  } else if (c.contains('smoke') || c.contains('smog')) {
-    return Colors.brown;
-  } else if (c.contains('fog') || c.contains('mist')) {
-    return Colors.blueGrey;
-  } else {
-    return Colors.blue; // Default color for unrecognized conditions
-  }
+// WeatherAPI condition codes are the same in every language.
+MaterialColor getthemeColor(int? code) {
+  return switch (code ?? 0) {
+    1000 => Colors.orange,
+    1003 => Colors.lightBlue,
+    1006 || 1009 => Colors.grey,
+    1030 || 1135 => Colors.blueGrey,
+    1087 || 1273 || 1276 || 1279 || 1282 => Colors.deepPurple,
+    1072 || 1147 || 1168 || 1171 || 1198 || 1201 => Colors.indigo,
+    1069 || 1204 || 1207 || 1249 || 1252 => Colors.teal,
+    1066 || 1114 || 1117 || 1237 || 1261 || 1264 => Colors.cyan,
+    >= 1210 && <= 1225 => Colors.cyan,
+    >= 1255 && <= 1258 => Colors.cyan,
+    _ => Colors.blue,
+  };
 }

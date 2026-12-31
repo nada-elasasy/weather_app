@@ -7,8 +7,8 @@ import 'package:weather_app/services/weather_services.dart';
 
 class GetWeatherCubit extends Cubit<WeatherState> {
   GetWeatherCubit(this.cache, {WeatherServices? services})
-      : _services = services ?? WeatherServices(Dio()),
-        super(InitialState());
+    : _services = services ?? WeatherServices(Dio()),
+      super(InitialState());
 
   final WeatherCache cache;
   final WeatherServices _services;
@@ -37,22 +37,18 @@ class GetWeatherCubit extends Cubit<WeatherState> {
       if (cached != null) {
         final model = WeatherModel.fromJson(cached.data);
         weatherModel = model;
-        emit(WeatherSuccessState(
-          model,
-          isOffline: true,
-          savedAt: cached.savedAt,
-        ));
+        emit(
+          WeatherSuccessState(model, isOffline: true, savedAt: cached.savedAt),
+        );
       } else {
-        emit(WeatherFailureState(
-          e.toString().replaceFirst('Exception: ', ''),
-        ));
+        emit(WeatherFailureState(e.toString().replaceFirst('Exception: ', '')));
       }
     }
   }
 
-  void retry() {
+  Future<void> retry() async {
     if (_lastCity != null) {
-      getWeather(cityName: _lastCity!, lang: _lastLang);
+      await getWeather(cityName: _lastCity!, lang: _lastLang);
     }
   }
 }

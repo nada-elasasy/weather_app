@@ -56,6 +56,7 @@ class WeatherModel {
   final double maxTemp;
   final double minTemp;
   final String weatherCondition;
+  final int? conditionCode;
   final List<DayModel> days;
 
   WeatherModel({
@@ -66,6 +67,7 @@ class WeatherModel {
     required this.maxTemp,
     required this.minTemp,
     required this.weatherCondition,
+    this.conditionCode,
     required this.days,
   });
 
@@ -82,6 +84,7 @@ class WeatherModel {
       maxTemp: days.first.maxTemp,
       minTemp: days.first.minTemp,
       weatherCondition: json['current']['condition']['text'],
+      conditionCode: json['current']['condition']['code'] as int?,
       days: days,
     );
   }

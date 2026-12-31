@@ -14,12 +14,7 @@ class WeatherServices {
     try {
       final response = await dio.get(
         '$baseUrl/forecast.json',
-        queryParameters: {
-          'key': apiKey,
-          'q': query,
-          'days': 7,
-          'lang': lang,
-        },
+        queryParameters: {'key': apiKey, 'q': query, 'days': 7, 'lang': lang},
       );
       return Map<String, dynamic>.from(response.data);
     } on DioException catch (e) {
@@ -40,7 +35,9 @@ class WeatherServices {
       '$baseUrl/search.json',
       queryParameters: {'key': apiKey, 'q': query},
     );
-    return (response.data as List).map((e) => e['name'] as String).toList();
+    return (response.data as List)
+        .map((e) => '${e['name']}, ${e['country']}')
+        .toList();
   }
 
   String _readError(DioException e) {
