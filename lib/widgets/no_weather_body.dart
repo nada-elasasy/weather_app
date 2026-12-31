@@ -33,6 +33,7 @@ class NoWeatherBody extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: Colors.blue),
               onPressed: () => Navigator.of(context)
                   .push(MaterialPageRoute(builder: (_) => const SearchView())),
               icon: const Icon(Icons.search),
