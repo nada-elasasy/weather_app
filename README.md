@@ -18,9 +18,11 @@ Hourly chart, daily forecast, offline mode, and English and Arabic with right-to
 <br />
 
 <img src="screenshots/home.png" width="190" alt="Home" />
+<img src="screenshots/search.png" width="190" alt="City search" />
 <img src="screenshots/forecast.png" width="190" alt="Forecast" />
 <img src="screenshots/offline.png" width="190" alt="Offline mode" />
 <img src="screenshots/arabic.png" width="190" alt="Arabic" />
+
 
 </div>
 
