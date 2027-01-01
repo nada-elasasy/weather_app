@@ -27,6 +27,7 @@ jobs:
           channel: stable
           flutter-version: '3.47.9'
           cache: true
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -35,6 +36,16 @@ jobs:
 
       - name: Create env file from secret
         run: echo '{"WEATHER_API_KEY":"${{ secrets.WEATHER_API_KEY }}"}' > env.json
+
+      - name: Set up signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=upload\nstoreFile=%s\n' \
+            "$KEYSTORE_PASSWORD" "$KEY_PASSWORD" "$RUNNER_TEMP/upload.jks" > android/key.properties
 
       - name: Build release APK
         run: flutter build apk --release --dart-define-from-file=env.json
