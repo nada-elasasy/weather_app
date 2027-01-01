@@ -215,13 +215,13 @@ abstract class AppLocalizations {
   /// No description provided for @noWeatherLine1.
   ///
   /// In en, this message translates to:
-  /// **'There is no weather 😔 start'**
+  /// **'Search for a city'**
   String get noWeatherLine1;
 
   /// No description provided for @noWeatherLine2.
   ///
   /// In en, this message translates to:
-  /// **'searching now 🔍'**
+  /// **'to see its forecast'**
   String get noWeatherLine2;
 }
 

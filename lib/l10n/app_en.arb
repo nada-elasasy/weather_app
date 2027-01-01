@@ -39,6 +39,6 @@
       "time": { "type": "String" }
     }
   },
-  "noWeatherLine1": "There is no weather 😔 start",
-  "noWeatherLine2": "searching now 🔍"
+ "noWeatherLine1": "Search for a city",
+"noWeatherLine2": "to see its forecast"
 }

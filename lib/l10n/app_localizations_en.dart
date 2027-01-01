@@ -74,8 +74,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get noWeatherLine1 => 'There is no weather 😔 start';
+  String get noWeatherLine1 => 'Search for a city';
 
   @override
-  String get noWeatherLine2 => 'searching now 🔍';
+  String get noWeatherLine2 => 'to see its forecast';
 }

@@ -74,8 +74,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get noWeatherLine1 => 'مفيش طقس لسه 😔 ابدأ';
+  String get noWeatherLine1 => 'ابحثي عن مدينة';
 
   @override
-  String get noWeatherLine2 => 'بالبحث دلوقتي 🔍';
+  String get noWeatherLine2 => 'لعرض توقعات الطقس';
 }
