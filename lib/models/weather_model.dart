@@ -78,9 +78,9 @@ class WeatherModel {
 
     return WeatherModel(
       cityName: json['location']['name'],
-      image: json['forecast']['forecastday'][0]['day']['condition']['icon'],
+      image: json['current']['condition']['icon'],
       date: DateTime.parse(json['current']['last_updated']),
-      temp: (json['current']['temp_c'] as num).toDouble(), // الحرارة الحالية
+      temp: (json['current']['temp_c'] as num).toDouble(),
       maxTemp: days.first.maxTemp,
       minTemp: days.first.minTemp,
       weatherCondition: json['current']['condition']['text'],

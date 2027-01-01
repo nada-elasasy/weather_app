@@ -26,7 +26,7 @@ void main() {
     build: () {
       when(() => services.fetchForecast(any(), lang: any(named: 'lang')))
           .thenAnswer((_) async => sampleJson);
-      when(() => cache.save(any(), any())).thenAnswer((_) async {});
+      when(() => cache.save(any(), any(), lang: any(named: 'lang'))).thenAnswer((_) async {});
       return GetWeatherCubit(cache, services: services);
     },
     act: (cubit) => cubit.getWeather(cityName: 'Cairo'),
@@ -38,7 +38,7 @@ void main() {
     build: () {
       when(() => services.fetchForecast(any(), lang: any(named: 'lang')))
           .thenThrow(Exception('No internet'));
-      when(() => cache.load(any())).thenReturn(null);
+      when(() => cache.load(any(), lang: any(named: 'lang'))).thenReturn(null);
       return GetWeatherCubit(cache, services: services);
     },
     act: (cubit) => cubit.getWeather(cityName: 'Cairo'),
@@ -50,7 +50,7 @@ void main() {
     build: () {
       when(() => services.fetchForecast(any(), lang: any(named: 'lang')))
           .thenThrow(Exception('No internet'));
-      when(() => cache.load(any()))
+      when(() => cache.load(any(), lang: any(named: 'lang')))
           .thenReturn(CachedWeather(sampleJson, DateTime(2026, 12, 24)));
       return GetWeatherCubit(cache, services: services);
     },

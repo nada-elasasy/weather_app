@@ -6,6 +6,15 @@ class HourlyChart extends StatelessWidget {
   const HourlyChart({Key? key, required this.hours}) : super(key: key);
   final List<HourModel> hours;
 
+  // Hide the first/last label when it's not on a regular step.
+  Widget _label(double value, TitleMeta meta, String text) {
+    final isEdge = value == meta.min || value == meta.max;
+    if (isEdge && value % meta.appliedInterval != 0) {
+      return const SizedBox.shrink();
+    }
+    return Text(text, style: const TextStyle(fontSize: 11));
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -21,20 +30,16 @@ class HourlyChart extends StatelessWidget {
               sideTitles: SideTitles(
                 showTitles: true,
                 interval: 4,
-                getTitlesWidget: (value, meta) => Text(
-                  '${value.toInt()}:00',
-                  style: const TextStyle(fontSize: 11),
-                ),
+                getTitlesWidget: (value, meta) =>
+                    _label(value, meta, '${value.toInt()}:00'),
               ),
             ),
             leftTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
                 reservedSize: 34,
-                getTitlesWidget: (value, meta) => Text(
-                  '${value.toInt()}°',
-                  style: const TextStyle(fontSize: 11),
-                ),
+                getTitlesWidget: (value, meta) =>
+                    _label(value, meta, '${value.toInt()}°'),
               ),
             ),
           ),

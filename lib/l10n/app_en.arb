@@ -8,7 +8,9 @@
   "offlineNotice": "Offline. Last updated {time}",
   "@offlineNotice": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "adviceTitle": "Today's advice",
@@ -24,21 +26,30 @@
   "maxTemp": "Max: {temp}°",
   "@maxTemp": {
     "placeholders": {
-      "temp": { "type": "String" }
+      "temp": {
+        "type": "String"
+      }
     }
   },
   "minTemp": "Min: {temp}°",
   "@minTemp": {
     "placeholders": {
-      "temp": { "type": "String" }
+      "temp": {
+        "type": "String"
+      }
     }
   },
   "updatedAt": "Updated at {time}",
   "@updatedAt": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
- "noWeatherLine1": "Search for a city",
-"noWeatherLine2": "to see its forecast"
+  "noWeatherLine1": "Search for a city",
+  "noWeatherLine2": "to see its forecast",
+  "errorCityNotFound": "City not found",
+  "errorNetwork": "Check your internet connection and try again",
+  "errorUnknown": "Something went wrong. Try again later"
 }

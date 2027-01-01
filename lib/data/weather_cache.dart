@@ -12,9 +12,15 @@ class WeatherCache {
   final Box box;
   WeatherCache(this.box);
 
-  Future<void> save(String query, Map<String, dynamic> json) {
+  String _key(String query, String lang) => '$lang:${query.toLowerCase().trim()}';
+
+  Future<void> save(
+    String query,
+    Map<String, dynamic> json, {
+    String lang = 'en',
+  }) {
     return box.put(
-      query.toLowerCase().trim(),
+      _key(query, lang),
       jsonEncode({
         'savedAt': DateTime.now().toIso8601String(),
         'data': json,
@@ -22,8 +28,11 @@ class WeatherCache {
     );
   }
 
-  CachedWeather? load(String query) {
-    final raw = box.get(query.toLowerCase().trim());
+  CachedWeather? load(String query, {String lang = 'en'}) {
+    // Prefer the current language, then the other one, then old-style keys.
+    final raw = box.get(_key(query, lang)) ??
+        box.get(_key(query, lang == 'ar' ? 'en' : 'ar')) ??
+        box.get(query.toLowerCase().trim());
     if (raw == null) return null;
 
     final decoded = jsonDecode(raw as String);

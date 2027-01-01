@@ -1,4 +1,5 @@
 import 'package:weather_app/models/weather_model.dart';
+import 'package:weather_app/services/weather_services.dart';
 
 class WeatherState {}
 
@@ -19,6 +20,6 @@ class WeatherSuccessState extends WeatherState {
 }
 
 class WeatherFailureState extends WeatherState {
-  final String errorMessage;
-  WeatherFailureState(this.errorMessage);
+  final WeatherError error;
+  WeatherFailureState(this.error);
 }

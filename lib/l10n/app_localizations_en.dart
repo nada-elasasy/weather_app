@@ -78,4 +78,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noWeatherLine2 => 'to see its forecast';
+
+  @override
+  String get errorCityNotFound => 'City not found';
+
+  @override
+  String get errorNetwork => 'Check your internet connection and try again';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Try again later';
 }
