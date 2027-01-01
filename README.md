@@ -14,8 +14,8 @@ Hourly chart, daily forecast, offline mode, and English and Arabic with right-to
 [![Release APK](https://github.com/nada-elasasy/weather_app/actions/workflows/release.yml/badge.svg)](https://github.com/nada-elasasy/weather_app/actions/workflows/release.yml)
 
 
-<a href="https://github.com/nada-elasasy/weather_app/releases/latest">
-  <img src="https://img.shields.io/badge/Download-Latest_Release-2EA44F?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest release" />
+<a href="https://github.com/nada-elasasy/weather_app/releases/latest/download/weather_app.apk">
+  <img src="https://img.shields.io/badge/Download-Android_APK-2EA44F?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK" />
 </a>
 
 
@@ -33,7 +33,6 @@ Hourly chart, daily forecast, offline mode, and English and Arabic with right-to
 ## Table of contents
 
 - [Features](#features)
-- [Smart daily advice](#smart-daily-advice)
 - [How it works](#how-it-works)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
@@ -50,13 +49,9 @@ Hourly chart, daily forecast, offline mode, and English and Arabic with right-to
 | 🌡️ | **Current weather** | Live temperature, condition, today's high and low. |
 | 📈 | **Hourly chart** | Today's temperature hour by hour, drawn with `fl_chart`. |
 | 📅 | **Daily forecast** | Upcoming days with icons, highs and lows. The number of days depends on your WeatherAPI plan. |
-| 💡 | **Smart daily advice** | Rules applied to the forecast produce practical tips. |
+| 💡 | **Smart daily advice** | Rules applied to the forecast suggest what to do, such as taking an umbrella or wearing sunscreen. |
 | 📴 | **Offline mode** | The last result for each city is saved and shown with its update time. |
 | 🌍 | **Arabic and English** | Full translation with right-to-left layout. |
-
-## Smart daily advice
-
-The app reads the forecast and suggests what to do, such as taking an umbrella or wearing sunscreen.
 
 ## How it works
 
