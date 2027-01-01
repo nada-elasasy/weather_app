@@ -23,7 +23,10 @@ class WeatherApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        final cubit = GetWeatherCubit(WeatherCache(Hive.box('weather_cache')));
+        final cubit = GetWeatherCubit(
+          WeatherCache(Hive.box('weather_cache')),
+          onCityLoaded: (city) => Hive.box('settings').put('lastCity', city),
+        );
         // Open on the last city the user picked.
         final city = Hive.box('settings').get('lastCity') as String?;
         if (city != null) {
@@ -54,6 +57,16 @@ class WeatherApp extends StatelessWidget {
                         .weatherModel
                         ?.conditionCode,
                   ),
+                  foregroundColor: ThemeData.estimateBrightnessForColor(
+                            getthemeColor(
+                              BlocProvider.of<GetWeatherCubit>(context)
+                                  .weatherModel
+                                  ?.conditionCode,
+                            ),
+                          ) ==
+                          Brightness.dark
+                      ? Colors.white
+                      : Colors.black,
                   elevation: 4,
                   shadowColor: Colors.black,
                 ),

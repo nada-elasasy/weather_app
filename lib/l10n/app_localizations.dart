@@ -223,6 +223,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'to see its forecast'**
   String get noWeatherLine2;
+
+  /// No description provided for @errorCityNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'City not found'**
+  String get errorCityNotFound;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again'**
+  String get errorNetwork;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again later'**
+  String get errorUnknown;
 }
 
 class _AppLocalizationsDelegate

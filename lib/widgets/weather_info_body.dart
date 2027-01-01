@@ -32,7 +32,7 @@ class WeatherInfoBody extends StatelessWidget {
       height: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [color, color[700]!, color[50]!],
+          colors: [color[200]!, color[100]!, color[50]!],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:weather_app/cubits/get_weather_cubit/get_weather_cubit.dart';
 import 'package:weather_app/l10n/app_localizations.dart';
 import 'package:weather_app/services/weather_services.dart';
@@ -42,7 +41,6 @@ class _SearchViewState extends State<SearchView> {
   void _select(String value) {
     final city = value.trim();
     if (city.isEmpty) return;
-    Hive.box('settings').put('lastCity', city);
     context.read<GetWeatherCubit>().getWeather(
       cityName: city,
       lang: Localizations.localeOf(context).languageCode,

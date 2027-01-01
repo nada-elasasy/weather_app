@@ -1,6 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:weather_app/models/weather_model.dart';
 
+enum WeatherError { cityNotFound, network, unknown }
+
+class WeatherException implements Exception {
+  WeatherException(this.error);
+  final WeatherError error;
+}
+
 class WeatherServices {
   final Dio dio;
   final String baseUrl = 'https://api.weatherapi.com/v1';
@@ -18,9 +25,9 @@ class WeatherServices {
       );
       return Map<String, dynamic>.from(response.data);
     } on DioException catch (e) {
-      throw Exception(_readError(e));
+      throw WeatherException(_readError(e));
     } catch (e) {
-      throw Exception('An unexpected error occurred');
+      throw WeatherException(WeatherError.unknown);
     }
   }
 
@@ -40,12 +47,13 @@ class WeatherServices {
         .toList();
   }
 
-  String _readError(DioException e) {
+  WeatherError _readError(DioException e) {
+    if (e.response == null) return WeatherError.network;
     final data = e.response?.data;
-    if (data is Map && data['error'] is Map) {
-      final message = data['error']['message'];
-      if (message is String) return message;
+    // WeatherAPI code 1006: no matching location.
+    if (data is Map && data['error'] is Map && data['error']['code'] == 1006) {
+      return WeatherError.cityNotFound;
     }
-    return 'Check your internet connection and try again';
+    return WeatherError.unknown;
   }
 }

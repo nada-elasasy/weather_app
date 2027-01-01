@@ -5,6 +5,7 @@ import 'package:weather_app/cubits/get_weather_cubit/get_weather_states.dart';
 import 'package:weather_app/l10n/app_localizations.dart';
 import 'package:weather_app/views/search_view.dart';
 import 'package:weather_app/widgets/no_weather_body.dart';
+import 'package:weather_app/services/weather_services.dart';
 import 'package:weather_app/widgets/weather_info_body.dart';
 
 class HomeView extends StatelessWidget {
@@ -46,7 +47,11 @@ class HomeView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      state.errorMessage,
+                      switch (state.error) {
+                        WeatherError.cityNotFound => t.errorCityNotFound,
+                        WeatherError.network => t.errorNetwork,
+                        WeatherError.unknown => t.errorUnknown,
+                      },
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 18),
                     ),

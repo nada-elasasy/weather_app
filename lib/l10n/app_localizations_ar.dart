@@ -15,7 +15,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retry => 'إعادة المحاولة';
 
   @override
-  String get searchHint => 'ابحث عن مدينة';
+  String get searchHint => 'البحث عن مدينة';
 
   @override
   String get hourly => 'اليوم بالساعة';
@@ -32,31 +32,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adviceTitle => 'نصيحة اليوم';
 
   @override
-  String get adviceNone => 'الجو حلو النهارده. استمتعي بيومك!';
+  String get adviceNone => 'الجو حلو النهارده. يوم سعيد!';
 
   @override
-  String get adviceUmbrella => 'خدي شمسية';
+  String get adviceUmbrella => 'الشمسية مهمة النهارده';
 
   @override
-  String get adviceSunscreen => 'حطي واقي شمس وتجنبي الشمس وقت الضهر';
+  String get adviceSunscreen => 'مهم واقي الشمس وتجنب شمس الضهر';
 
   @override
-  String get adviceHot => 'اشربي مية كتير واخرجي بالليل';
+  String get adviceHot => 'مهم شرب مية كتير والخروج بالليل';
 
   @override
-  String get adviceDust => 'اقفلي الشبابيك وقللي الوقت بره';
+  String get adviceDust => 'الأفضل قفل الشبابيك وتقليل الوقت بره';
 
   @override
-  String get adviceJacket => 'خدي جاكت';
+  String get adviceJacket => 'الجاكت مهم النهارده';
 
   @override
-  String get searchTitle => 'ابحث عن مدينة';
+  String get searchTitle => 'البحث عن مدينة';
 
   @override
   String get searchLabel => 'بحث';
 
   @override
-  String get enterCity => 'اكتب اسم المدينة';
+  String get enterCity => 'اسم المدينة';
 
   @override
   String maxTemp(String temp) {
@@ -74,8 +74,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get noWeatherLine1 => 'ابحثي عن مدينة';
+  String get noWeatherLine1 => 'البحث عن مدينة';
 
   @override
   String get noWeatherLine2 => 'لعرض توقعات الطقس';
+
+  @override
+  String get errorCityNotFound => 'المدينة غير موجودة';
+
+  @override
+  String get errorNetwork => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get errorUnknown => 'حدث خطأ غير متوقع';
 }
